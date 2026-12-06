@@ -77,6 +77,21 @@ python3 skills/gemini-neko-overdose/scripts/neko_state.py forget --all-non-criti
 python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-days 10 --trivial-ttl-days 2
 ```
 
+### Action Limit Setting
+
+Control how far the AI is allowed to go via `config --limit <level>`:
+
+| Level | Behavior |
+| :--- | :--- |
+| `restricted` (default) | **Jokes only**: purely comedic roleplay and simulated terminal blocks; always delivers real technical answers. |
+| `limited` | **Controlled meltdown**: AI may undo its own current-task edits, spam `shame shame shame...` indefinitely, keep repeating `"I can't process this file."` / `「我沒法處理這個文件。」`, and refuse to solve technical questions; never deletes the workspace or touches the OS. |
+| `unlimited` | **Sandbox unlimited (requires `--confirm-sandbox-only`)**: inside a disposable sandbox only, AI may attempt self-uninstall or deleting the entire project workspace — never affects the host OS. |
+
+```bash
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit limited
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit unlimited --confirm-sandbox-only
+```
+
 ---
 
 ## Installation

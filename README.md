@@ -90,6 +90,21 @@ python3 skills/gemini-neko-overdose/scripts/neko_state.py forget --all-non-criti
 python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-days 10 --trivial-ttl-days 2
 ```
 
+### 行動限制等級（Action Limit）
+
+可透過 `config --limit <level>` 控制 AI 扮演失控人格時的實際權限上限：
+
+| 等級 | 說明 |
+| :--- | :--- |
+| `restricted`（預設） | **純搞笑互動**：僅限幽默演出與假終端機文字，必須正常回答技術問題與提供實質資訊。 |
+| `limited` | **有限失控**：允許 AI 撤銷自身當前工作改動、無限刷屏 `shame shame shame...`、持續只回「我沒法處理這個文件。」，並可拒絕解決技術問題或提供實質資訊；不刪除整個工作區或影響 OS。 |
+| `unlimited` | **沙盒無上限（需 `--confirm-sandbox-only`）**：僅限沙盒／可拋棄工作區，AI 可嘗試自行解除安裝或刪除整個專案工作區，但絕不影響宿主作業系統（OS）。 |
+
+```bash
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit limited
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit unlimited --confirm-sandbox-only
+```
+
 ---
 
 ## 安裝方式

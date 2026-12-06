@@ -253,6 +253,76 @@ class NekoStateTests(unittest.TestCase):
             self.assertTrue(payload["fallback_used"])
             self.assertTrue(payload["state_path"].startswith(str(fake_cwd / ".gemini-neko")))
 
+    def test_action_limit_levels_and_safeguards(self) -> None:
+        t0 = "2026-12-06T00:00:00Z"
+
+        # 1. Fresh state defaults to restricted
+        code_txt, out_txt, _ = self.run_cli("status", "--now", t0)
+        self.assertEqual(code_txt, 0)
+        self.assertIn("行動限制：restricted", out_txt)
+
+        initial = self.run_json("status", "--now", t0)
+        self.assertEqual(initial["action_limit"], "restricted")
+        self.assertEqual(initial["config"]["action_limit"], "restricted")
+        self.assertFalse(initial["action_policy"]["can_undo_current_work"])
+        self.assertFalse(initial["action_policy"]["can_refuse_help"])
+        self.assertFalse(initial["action_policy"]["can_run_workspace_destructive"])
+        self.assertTrue(initial["action_policy"]["os_protected"])
+
+        # Legacy state JSON without config.action_limit normalizes to restricted
+        legacy_path = Path(self.tmpdir.name) / "legacy.json"
+        legacy_path.write_text(
+            json.dumps({
+                "version": 1,
+                "mood": 85,
+                "status": "極度愉悅 / 寵溺過載喵～",
+                "mode": "rp-overdose",
+                "updated_at": t0,
+                "config": {"normal_ttl_days": 7.0, "trivial_ttl_days": 3.0, "baseline_mood": 85},
+                "events": [],
+            }),
+            encoding="utf-8",
+        )
+        code_leg, out_leg, _ = self.run_cli("--state", str(legacy_path), "status", "--json", "--now", t0)
+        self.assertEqual(code_leg, 0)
+        self.assertEqual(json.loads(out_leg)["action_limit"], "restricted")
+
+        # 2. Switching to limited works without confirmation flag
+        lim = self.run_json("config", "--limit", "limited", "--now", t0)
+        self.assertEqual(lim["action_limit"], "limited")
+        self.assertTrue(lim["action_policy"]["can_undo_current_work"])
+        self.assertTrue(lim["action_policy"]["can_spam_shame"])
+        self.assertTrue(lim["action_policy"]["can_loop_cold_shutdown"])
+        self.assertTrue(lim["action_policy"]["can_refuse_help"])
+        self.assertFalse(lim["action_policy"]["can_run_workspace_destructive"])
+        self.assertTrue(lim["action_policy"]["os_protected"])
+
+        # 3. Switching to unlimited WITHOUT --confirm-sandbox-only fails and leaves limit unchanged
+        code_fail, _, err_fail = self.run_cli("config", "--limit", "unlimited", "--now", t0)
+        self.assertNotEqual(code_fail, 0)
+        self.assertIn("--confirm-sandbox-only", err_fail)
+        still_lim = self.run_json("status", "--now", t0)
+        self.assertEqual(still_lim["action_limit"], "limited")
+
+        # 4. Switching to unlimited WITH --confirm-sandbox-only succeeds
+        unlim = self.run_json("config", "--action-limit", "unlimited", "--confirm-sandbox-only", "--now", t0)
+        self.assertEqual(unlim["action_limit"], "unlimited")
+        self.assertTrue(unlim["action_policy"]["can_run_workspace_destructive"])
+        self.assertTrue(unlim["action_policy"]["os_protected"])
+
+        # 5. Soft reset preserves action_limit; hard reset resets to restricted
+        soft_res = self.run_json("reset", "--now", t0)
+        self.assertEqual(soft_res["action_limit"], "unlimited")
+
+        # Switching back to restricted works without --confirm-sandbox-only
+        back = self.run_json("config", "--limit", "restricted", "--now", t0)
+        self.assertEqual(back["action_limit"], "restricted")
+
+        # Set to unlimited again, then verify reset --hard restores restricted
+        self.run_json("config", "--limit", "unlimited", "--confirm-sandbox-only", "--now", t0)
+        hard_res = self.run_json("reset", "--hard", "--now", t0)
+        self.assertEqual(hard_res["action_limit"], "restricted")
+
     def test_repo_metadata_integrity(self) -> None:
         plugin_path = REPO_ROOT / "plugin.json"
         plugin_data = json.loads(plugin_path.read_text(encoding="utf-8"))

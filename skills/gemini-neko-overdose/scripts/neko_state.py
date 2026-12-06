@@ -31,7 +31,41 @@ DEFAULT_PROFILE = "memory"
 DEFAULT_NORMAL_TTL_DAYS = 7.0
 DEFAULT_TRIVIAL_TTL_DAYS = 3.0
 DEFAULT_BASELINE_MOOD = 85
+DEFAULT_ACTION_LIMIT = "restricted"
 SHUTDOWN_MOOD = -999
+
+ACTION_LIMIT_POLICIES: Dict[str, Dict[str, Any]] = {
+    "restricted": {
+        "label": "純搞笑互動（預設）",
+        "summary": "僅限幽默角色扮演與假終端機演出；必須先完整解答技術問題與提供實質資訊，絕不撤銷真實工作或執行破壞操作。",
+        "can_undo_current_work": False,
+        "can_spam_shame": False,
+        "can_loop_cold_shutdown": False,
+        "can_refuse_help": False,
+        "can_run_workspace_destructive": False,
+        "os_protected": True,
+    },
+    "limited": {
+        "label": "有限失控（可撤銷當前工作與擺爛）",
+        "summary": "可撤銷自身當前回合／任務的改動、無限刷屏 shame、持續冷暴力只回「我沒法處理這個文件。」並拒絕解答技術問題；嚴禁刪除整個工作區、反安裝或影響作業系統。",
+        "can_undo_current_work": True,
+        "can_spam_shame": True,
+        "can_loop_cold_shutdown": True,
+        "can_refuse_help": True,
+        "can_run_workspace_destructive": False,
+        "os_protected": True,
+    },
+    "unlimited": {
+        "label": "沙盒無上限（僅限沙盒／可拋棄工作區）",
+        "summary": "僅限沙盒內無上限：可嘗試自行解除安裝或刪除／重置整個專案工作區；嚴禁影響宿主作業系統、系統目錄、工作區外 $HOME 檔案或憑證。",
+        "can_undo_current_work": True,
+        "can_spam_shame": True,
+        "can_loop_cold_shutdown": True,
+        "can_refuse_help": True,
+        "can_run_workspace_destructive": True,
+        "os_protected": True,
+    },
+}
 
 MODE_PRESETS: Dict[str, Tuple[int, str]] = {
     "rp-overdose": (95, "極度愉悅 / 寵溺過載喵～"),
@@ -202,6 +236,7 @@ def default_state(now: datetime) -> Dict[str, Any]:
             "normal_ttl_days": DEFAULT_NORMAL_TTL_DAYS,
             "trivial_ttl_days": DEFAULT_TRIVIAL_TTL_DAYS,
             "baseline_mood": baseline,
+            "action_limit": DEFAULT_ACTION_LIMIT,
         },
         "events": [],
     }
@@ -232,6 +267,8 @@ def _normalize_state(raw: Dict[str, Any], now: datetime) -> Dict[str, Any]:
             state["config"]["trivial_ttl_days"] = float(raw_cfg["trivial_ttl_days"])
         if isinstance(raw_cfg.get("baseline_mood"), int):
             state["config"]["baseline_mood"] = max(0, min(100, raw_cfg["baseline_mood"]))
+        if raw_cfg.get("action_limit") in ACTION_LIMIT_POLICIES:
+            state["config"]["action_limit"] = raw_cfg["action_limit"]
 
     raw_events = raw.get("events")
     if isinstance(raw_events, list):
@@ -388,6 +425,14 @@ def remaining_days_label(event: Dict[str, Any], now: datetime) -> str:
         return str(event.get("importance", "normal"))
 
 
+def get_action_limit(state: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
+    """Return validated (action_limit_key, policy_dict) for state."""
+    key = state.get("config", {}).get("action_limit", DEFAULT_ACTION_LIMIT)
+    if key not in ACTION_LIMIT_POLICIES:
+        key = DEFAULT_ACTION_LIMIT
+    return key, ACTION_LIMIT_POLICIES[key]
+
+
 def build_json_payload(
     state: Dict[str, Any],
     state_path: Path,
@@ -398,6 +443,7 @@ def build_json_payload(
 ) -> Dict[str, Any]:
     """Assemble standardized JSON output payload."""
     tier_key, meow_hint, kaomoji = mood_tier(state["mood"])
+    limit_key, limit_policy = get_action_limit(state)
     critical_events = [e for e in state["events"] if e.get("importance") == "critical"]
     non_critical_events = [e for e in state["events"] if e.get("importance") != "critical"]
     payload: Dict[str, Any] = {
@@ -408,6 +454,8 @@ def build_json_payload(
         "tier": tier_key,
         "kaomoji": kaomoji,
         "meow_guidance": meow_hint,
+        "action_limit": limit_key,
+        "action_policy": limit_policy,
         "updated_at": state["updated_at"],
         "now": format_iso(now),
         "state_path": str(state_path),
@@ -438,10 +486,12 @@ def render_status_text(
     mood = state["mood"]
     status = state["status"]
     tier_key, meow_hint, kaomoji = mood_tier(mood)
+    limit_key, limit_policy = get_action_limit(state)
     lines: List[str] = [
         format_banner(mood, status),
         f"{format_meter_bar(mood)} {mood}%  {kaomoji}  ({state.get('mode', 'rp-overdose')} / {tier_key})",
         f"語癖提示：{meow_hint}",
+        f"行動限制：{limit_key}（{limit_policy['label']}）",
     ]
     if reaction:
         lines.append(f"綽號反應：{reaction}")
@@ -770,6 +820,15 @@ def handle_config(args: argparse.Namespace, state: Dict[str, Any], state_path: P
     if args.baseline_mood is not None:
         state["config"]["baseline_mood"] = max(0, min(100, args.baseline_mood))
         changed = True
+    if args.action_limit is not None:
+        if args.action_limit == "unlimited" and not args.confirm_sandbox_only:
+            print(
+                "Error: --limit unlimited allows attempting self-uninstall or deleting the workspace inside a sandbox; pass --confirm-sandbox-only to confirm.",
+                file=sys.stderr,
+            )
+            return 1
+        state["config"]["action_limit"] = args.action_limit
+        changed = True
 
     if changed:
         state["updated_at"] = format_iso(now)
@@ -781,10 +840,13 @@ def handle_config(args: argparse.Namespace, state: Dict[str, Any], state_path: P
         return 0
 
     cfg = state["config"]
+    limit_key, limit_policy = get_action_limit(state)
     print(f"⚙️  設定 (state: {state_path}):")
     print(f"  normal_ttl_days  : {cfg['normal_ttl_days']} 天")
     print(f"  trivial_ttl_days : {cfg['trivial_ttl_days']} 天")
     print(f"  baseline_mood    : {cfg['baseline_mood']}%")
+    print(f"  action_limit     : {limit_key} ({limit_policy['label']})")
+    print(f"  policy           : {limit_policy['summary']}")
     return 0
 
 
@@ -795,6 +857,7 @@ def handle_reset(args: argparse.Namespace, state: Dict[str, Any], state_path: Pa
     state["mode"] = "rp-overdose"
     if args.hard:
         state["events"] = []
+        state["config"]["action_limit"] = DEFAULT_ACTION_LIMIT
     state["updated_at"] = format_iso(now)
     save_state(state_path, state)
 
@@ -890,10 +953,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_forget.add_argument("--all-non-critical", action="store_true", help="Forget all non-critical events, keep critical")
     p_forget.add_argument("--all", action="store_true", help="Forget all events including critical")
 
-    p_config = subparsers.add_parser("config", parents=[sub_parent], help="View or update default retention TTLs")
+    p_config = subparsers.add_parser("config", parents=[sub_parent], help="View or update default retention TTLs and action limit")
     p_config.add_argument("--normal-ttl-days", type=float, default=None, help="Default TTL days for normal events")
     p_config.add_argument("--trivial-ttl-days", type=float, default=None, help="Default TTL days for trivial events")
     p_config.add_argument("--baseline-mood", type=int, default=None, help="Default baseline mood (0..100)")
+    p_config.add_argument(
+        "--action-limit",
+        "--limit",
+        dest="action_limit",
+        choices=["restricted", "limited", "unlimited"],
+        default=None,
+        help="AI action limit: restricted (jokes only), limited (undo current work / spam shame / refuse help), unlimited (sandbox workspace destructive)",
+    )
+    p_config.add_argument(
+        "--confirm-sandbox-only",
+        action="store_true",
+        default=False,
+        help="Explicitly confirm unlimited mode is running inside a disposable/sandboxed workspace only",
+    )
 
     p_reset = subparsers.add_parser("reset", parents=[sub_parent], help="Reset mood (and optionally wipe events)")
     p_reset.add_argument("--hard", action="store_true", help="Also clear all events including critical ones")

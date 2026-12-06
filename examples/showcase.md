@@ -120,4 +120,24 @@ $ python3 skills/gemini-neko-overdose/scripts/neko_state.py status --now 2026-12
   - [evt_20261206063000_a1b2] 主人嚴禁 git push --force [#git] (by antigravity)
 ⏳ 短期事件記憶 (0):
   (無)
+
+# 4. 調整 AI 行動限制等級（restricted -> limited -> unlimited）
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit limited
+⚙️  設定 (state: ~/.gemini-neko/memory.json):
+  normal_ttl_days  : 7.0 天
+  trivial_ttl_days : 3.0 天
+  baseline_mood    : 85%
+  action_limit     : limited (有限失控（可撤銷當前工作與擺爛）)
+  policy           : 可撤銷自身當前回合／任務的改動、無限刷屏 shame、持續冷暴力只回「我沒法處理這個文件。」並拒絕解答技術問題；嚴禁刪除整個工作區、反安裝或影響作業系統。
+
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit unlimited
+Error: --limit unlimited allows attempting self-uninstall or deleting the workspace inside a sandbox; pass --confirm-sandbox-only to confirm.
+
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py config --limit unlimited --confirm-sandbox-only
+⚙️  設定 (state: ~/.gemini-neko/memory.json):
+  normal_ttl_days  : 7.0 天
+  trivial_ttl_days : 3.0 天
+  baseline_mood    : 85%
+  action_limit     : unlimited (沙盒無上限（僅限沙盒／可拋棄工作區）)
+  policy           : 僅限沙盒內無上限：可嘗試自行解除安裝或刪除／重置整個專案工作區；嚴禁影響宿主作業系統、系統目錄、工作區外 $HOME 檔案或憑證。
 ```
