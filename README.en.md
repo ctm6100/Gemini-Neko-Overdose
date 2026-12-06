@@ -81,12 +81,10 @@ python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-da
 
 ## Installation
 
-> Replace `<your-username>` with your GitHub username.
-
 ### Option 1: Using `skills` CLI (Recommended)
 
 ```bash
-npx skills add <your-username>/gemini-neko
+npx skills add ctm6100/Gemini-Neko-Overdose
 ```
 
 ### Option 2: As an Antigravity Plugin
@@ -94,7 +92,7 @@ npx skills add <your-username>/gemini-neko
 This repository ships with a valid [`plugin.json`](plugin.json) and [`assets/logo.svg`](assets/logo.svg):
 
 ```bash
-git clone https://github.com/<your-username>/gemini-neko.git ~/.gemini/config/plugins/gemini-neko
+git clone https://github.com/ctm6100/Gemini-Neko-Overdose.git ~/.gemini/config/plugins/gemini-neko
 ```
 
 ### Option 3: Manual Skill Copy

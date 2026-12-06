@@ -94,12 +94,10 @@ python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-da
 
 ## 安裝方式
 
-> 將下方指令中的 `<your-username>` 換成你實際的 GitHub 帳號名稱。
-
 ### 方式 1：使用 `skills` CLI（推薦，支援多數 Agent）
 
 ```bash
-npx skills add <your-username>/gemini-neko
+npx skills add ctm6100/Gemini-Neko-Overdose
 ```
 
 ### 方式 2：作為 Antigravity Plugin 安裝
@@ -107,7 +105,7 @@ npx skills add <your-username>/gemini-neko
 本倉庫根目錄已內建合法的 [`plugin.json`](plugin.json) 與 [`assets/logo.svg`](assets/logo.svg)，可直接 clone 到 Antigravity 的 plugins 目錄：
 
 ```bash
-git clone https://github.com/<your-username>/gemini-neko.git ~/.gemini/config/plugins/gemini-neko
+git clone https://github.com/ctm6100/Gemini-Neko-Overdose.git ~/.gemini/config/plugins/gemini-neko
 ```
 
 ### 方式 3：手動複製單一 Skill（通用）
@@ -124,7 +122,7 @@ git clone https://github.com/<your-username>/gemini-neko.git ~/.gemini/config/pl
 範例指令：
 
 ```bash
-git clone https://github.com/<your-username>/gemini-neko.git /tmp/gemini-neko
+git clone https://github.com/ctm6100/Gemini-Neko-Overdose.git /tmp/gemini-neko
 mkdir -p ~/.agents/skills
 cp -r /tmp/gemini-neko/skills/gemini-neko-overdose ~/.agents/skills/
 ```
