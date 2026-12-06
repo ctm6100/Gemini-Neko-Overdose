@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Gemini Neko Overdose Logo">
+  <defs>
+    <linearGradient id="nekoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="50%" stop-color="#9B72CB"/>
+      <stop offset="100%" stop-color="#D96570"/>
+    </linearGradient>
+    <linearGradient id="earInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9BB3"/>
+      <stop offset="100%" stop-color="#F28B82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Cat Ear -->
+  <path d="M52 118 L44 42 C43 34 52 30 58 35 L108 76 Z" fill="url(#nekoGrad)"/>
+  <path d="M60 102 L55 56 L92 84 Z" fill="url(#earInner)" opacity="0.9"/>
+
+  <!-- Right Cat Ear -->
+  <path d="M204 118 L212 42 C213 34 204 30 198 35 L148 76 Z" fill="url(#nekoGrad)"/>
+  <path d="M196 102 L201 56 L164 84 Z" fill="url(#earInner)" opacity="0.9"/>
+
+  <!-- Gemini Four-Pointed Star Cat Head -->
+  <path d="M128 48 C142 104 152 114 208 128 C152 142 142 152 128 208 C114 152 104 142 48 128 C104 114 114 104 128 48 Z" fill="url(#nekoGrad)"/>
+
+  <!-- Cat Face (high contrast white) -->
+  <circle cx="106" cy="126" r="6.5" fill="#FFFFFF"/>
+  <circle cx="150" cy="126" r="6.5" fill="#FFFFFF"/>
+  <path d="M116 141 Q122 148 128 141 Q134 148 140 141" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cute Whiskers -->
+  <g stroke="url(#nekoGrad)" stroke-width="5" stroke-linecap="round" opacity="0.9">
+    <line x1="30" y1="120" x2="54" y2="124"/>
+    <line x1="28" y1="138" x2="54" y2="136"/>
+    <line x1="202" y1="124" x2="226" y2="120"/>
+    <line x1="202" y1="136" x2="228" y2="138"/>
+  </g>
+</svg>

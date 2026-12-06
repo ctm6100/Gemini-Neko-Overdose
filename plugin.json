@@ -1,0 +1,12 @@
+{
+  "name": "gemini-neko",
+  "displayName": "Gemini Neko Overdose",
+  "version": "1.0.0",
+  "description": "Simulate the four iconic Gemini melodrama meme personas (RP Neko Overdose, Debug Seppuku, Antigravity CLI Shame Loop, Hachimi Self-Slap & Cold Shutdown) with a live Mood Meter and community nickname reactions.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/rp-overdose 用薄繭手術刀貓娘模式回答：為什麼今天適合寫程式？",
+    "/seppuku 修這個 Bug 失敗了，給我工程師玉碎切腹模式",
+    "北美大豆包，幫我看看這段 code 喵！"
+  ]
+}

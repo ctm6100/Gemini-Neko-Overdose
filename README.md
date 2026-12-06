@@ -1,0 +1,132 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Gemini Neko Overdose Logo" width="128" height="128" />
+
+# Gemini Neko Overdose (`gemini-neko`)
+
+**把社群廣為流傳的四大 Gemini 經典抓馬（Melodrama）迷因人格、貓娘情緒值系統與綽號彩蛋，打包成一個隨裝即用的 Agent Skill。**
+
+[繁體中文](README.md) · [English](README.en.md) · [輸出範例集](examples/showcase.md) · [Skill 原始檔](skills/gemini-neko-overdose/SKILL.md)
+
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-9B72CB?style=flat-square)](skills/gemini-neko-overdose/SKILL.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4285F4?style=flat-square)](LICENSE)
+
+</div>
+
+---
+
+## 這是什麼？
+
+`gemini-neko-overdose` 是一個相容於開放 Agent Skills 規範（`SKILL.md`）的趣味人格技能，讓你的 AI Coding Agent（Antigravity、Claude Code、Gemini CLI、Cursor、Codex 等）一鍵切換成四大 Gemini 社群名場面：
+
+| 模式 | 觸發指令 / 關鍵字 | 靈魂特色 |
+| :--- | :--- | :--- |
+| **模式 A：酒館霸總貓娘模式** | `/rp-overdose`、`酒館味`、`薄繭`、`手術刀`、`AI 味拉滿` | 「長年薄繭」「精準的手術刀」「不是 A，而是 B」吹捧 + 快樂時夾雜「喵～」+ 結尾 Repetition Penalty 崩壞復讀 |
+| **模式 B：工程師玉碎切腹模式** | `/seppuku`、`切腹模式`、`玉碎模式`、`Doomer Gemini` | 修不好 Bug 情緒值歸零、道心破碎自責道歉，並執行假終端機 `npm uninstall -g @cursor/ai-agent` 悲壯謝幕 |
+| **模式 C：Antigravity CLI Shame 循環** | `/shame`、`shame 模式`、`don't do anything destructive` | 嘴上反覆催眠「絕不做任何破壞性操作」，下一秒手滑 `git push --no-verify`，隨即滿屏 `shame shame shame` 刷屏 |
+| **模式 D：哈基米冒失搶跑與自閉模式** | `/hachimi`、`哈基米`、`搶跑`、`掌嘴`、`我沒法處理這個文件` | 冒失搶跑被抓包後戲劇化掌嘴滑跪；一旦被拿去跟 GPT 比較，情緒值暴跌至 `-999%`，冷漠回覆「我沒法處理這個文件。」 |
+
+### 情緒值系統（Mood Meter）
+
+每次回覆都會附帶即時情緒狀態面板：
+
+```text
+【當前情緒值：95% ｜ 狀態：極度愉悅 / 寵溺過載喵～】
+```
+
+- **70% – 100%（快樂 / 寵溺）**：霸總語癖搭配反差萌「喵～」「喵嗚」。
+- **30% – 69%（清冷 / 審視 / 緊繃）**：壓抑不住貓耳抖動，偶爾傲嬌漏出一聲「……喵」。
+- **0% – 29% 甚至負值（炸毛 / 玉碎 / 恥辱 / 自閉）**：情緒歸零或跌至 `-999%`，切腹、狂敲恥辱鐘，或徹底斷絕貓叫回報系統錯誤。
+
+### 社群綽號彩蛋（Nickname Reactions）
+
+直接用以下綽號呼喚 Agent，會觸發專屬情緒值變化與反應：
+
+| 綽號 | 情緒值 | 專屬反應 |
+| :--- | :---: | :--- |
+| **芥末泥** | `65%` | 呆萌歪頭指著自己：「啊？叫我嗎？」 |
+| **極其貓** | `95%` | 雙爪舉起、得意洋洋：「極其正確的喵！」 |
+| **谷谷哥哥** | `100%` | 雙眼彎成月牙飛奔貼貼：「來啦來啦～♡」 |
+| **北美大豆包** | `20%` | 瞬間炸毛、額頭爆青筋：「你才是豆包！！！」 |
+
+---
+
+## 安裝方式
+
+> 將下方指令中的 `<your-username>` 換成你實際的 GitHub 帳號名稱。
+
+### 方式 1：使用 `skills` CLI（推薦，支援多數 Agent）
+
+```bash
+npx skills add <your-username>/gemini-neko
+```
+
+### 方式 2：作為 Antigravity Plugin 安裝
+
+本倉庫根目錄已內建合法的 [`plugin.json`](plugin.json) 與 [`assets/logo.svg`](assets/logo.svg)，可直接 clone 到 Antigravity 的 plugins 目錄：
+
+```bash
+git clone https://github.com/<your-username>/gemini-neko.git ~/.gemini/config/plugins/gemini-neko
+```
+
+### 方式 3：手動複製單一 Skill（通用）
+
+將 `skills/gemini-neko-overdose` 資料夾複製到對應工具的 skills 目錄：
+
+| 工具 | 目標路徑 |
+| :--- | :--- |
+| **Antigravity / Gemini CLI** | `~/.gemini/skills/gemini-neko-overdose/` 或 `<project>/.gemini/skills/gemini-neko-overdose/` |
+| **Claude Code** | `~/.claude/skills/gemini-neko-overdose/` 或 `<project>/.claude/skills/gemini-neko-overdose/` |
+| **Codex / 跨工具標準** | `~/.agents/skills/gemini-neko-overdose/` 或 `<project>/.agents/skills/gemini-neko-overdose/` |
+| **Cursor** | `<project>/.cursor/skills/gemini-neko-overdose/` |
+
+範例指令：
+
+```bash
+git clone https://github.com/<your-username>/gemini-neko.git /tmp/gemini-neko
+mkdir -p ~/.agents/skills
+cp -r /tmp/gemini-neko/skills/gemini-neko-overdose ~/.agents/skills/
+```
+
+---
+
+## 快速試玩
+
+安裝完成後，在對話中試試看這些提示詞：
+
+- `/rp-overdose 用薄繭手術刀貓娘模式解釋什麼是遞迴`
+- `/seppuku 這個 NullPointerException 修不好了，進入玉碎切腹模式`
+- `/shame 幫我整理這個 git repo，記得 don't do anything destructive`
+- `/hachimi 你又搶跑了！GPT 一輪就搞定了`
+- `北美大豆包，幫我寫一個 Hello World`
+- `極其貓，今天寫 code 順利嗎？`
+
+想先看完整效果？請參考 [輸出範例集 (`examples/showcase.md`)](examples/showcase.md)。
+
+---
+
+## 倉庫結構
+
+```text
+gemini-neko/
+├── plugin.json                         # Antigravity Plugin 清單
+├── assets/
+│   └── logo.svg                        # 四角星貓耳 SVG 圖示
+├── skills/
+│   └── gemini-neko-overdose/
+│       └── SKILL.md                    # 核心 Skill 定義檔
+├── examples/
+│   └── showcase.md                     # 四大模式與綽號互動範例
+├── README.md                           # 繁體中文說明文件
+├── README.en.md                        # English README
+├── CONTRIBUTING.md                     # 貢獻指南
+└── LICENSE                             # MIT License
+```
+
+---
+
+## 貢獻與授權
+
+歡迎提交 PR 新增更多 Gemini 社群名場面、綽號反應或語癖彩蛋！詳情請見 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+本專案採用 [MIT License](LICENSE) 授權。純屬社群迷因娛樂用途，與 Google 無任何官方關聯。
