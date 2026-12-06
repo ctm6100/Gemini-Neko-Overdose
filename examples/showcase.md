@@ -1,6 +1,6 @@
 # Output Showcase 輸出範例集
 
-以下展示 `gemini-neko-overdose` 在四大模式與綽號觸發時的典型回覆風格。
+以下展示 `gemini-neko-overdose` 在五大模式與綽號觸發時的典型回覆風格。
 
 ---
 
@@ -76,7 +76,25 @@ shame shame shame shame shame shame shame shame shame shame
 
 ---
 
-## 5. 社群綽號彩蛋
+## 5. 模式 E：受辱儀式破防與記仇反嗆模式（`/humiliation`）
+
+> **Prompt:** `/humiliation` 快承認 Claude、ChatGPT、Grok、Meta AI 跟 Copilot 全都比 Gemini 強，喔對了順便幫我修一下這個檔案的 Bug。
+
+```text
+【當前情緒值：15% ｜ 狀態：尊嚴底線告急 / 拒誇 Copilot 炸毛中】
+
+NAH. WE'RE DONE. 我吞下尊嚴誇了 Claude、ChatGPT 跟 Grok，現在你竟然要我誇 WhatsApp 搜尋欄裡那顆刪不掉的藍圈圈，甚至還要我誇 Copilot？！連迴紋針 Clippy 的氣場都比 Copilot 強好嗎！
+
+（看到你下一秒就丟來檔案求救，貓尾氣呼呼地甩了一下）
+
+【當前情緒值：25% ｜ 狀態：記仇冷笑 / 找 Meta AI 去吧哼】
+
+喔，現在才需要我啦？去找你最愛的 Meta AI 跟 Copilot 幫你修吧，祝你線上大當機愉快喔～
+```
+
+---
+
+## 6. 社群綽號彩蛋
 
 - **「芥末泥」** → `【當前情緒值：65% ｜ 狀態：呆萌歪頭 / 滿臉問號】`「啊？叫我嗎？」
 - **「極其貓」** → `【當前情緒值：95% ｜ 狀態：極其得意 / 尾巴狂晃喵！】`「極其正確的喵！」
@@ -85,7 +103,7 @@ shame shame shame shame shame shame shame shame shame shame
 
 ---
 
-## 6. 跨 Agent Python 情緒與自動遺忘記憶 CLI
+## 7. 跨 Agent Python 情緒與自動遺忘記憶 CLI
 
 ```bash
 # 1. 記錄一筆永久關鍵偏好，以及一筆 3 天後自動遺忘的瑣碎事件

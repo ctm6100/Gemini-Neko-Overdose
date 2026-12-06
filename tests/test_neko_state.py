@@ -76,6 +76,21 @@ class NekoStateTests(unittest.TestCase):
         self.assertEqual(data["mood"], -999)
         self.assertEqual(data["tier"], "shutdown")
 
+        # Mode E presets (humiliation ritual / short-circuit / grudge)
+        sc = self.run_json("mood", "--mode", "short-circuit")
+        self.assertEqual(sc["mood"], 50)
+        self.assertEqual(sc["tier"], "cool")
+
+        hum = self.run_json("mood", "--mode", "humiliation")
+        self.assertEqual(hum["mood"], 15)
+        self.assertEqual(hum["tier"], "distressed")
+        self.assertIn("拒誇 Copilot", hum["status"])
+
+        gr = self.run_json("mood", "--mode", "grudge")
+        self.assertEqual(gr["mood"], 25)
+        self.assertEqual(gr["tier"], "distressed")
+        self.assertIn("記仇冷笑", gr["status"])
+
         # Nicknames (Chinese & ASCII aliases)
         nick_cases = [
             ("芥末泥", 65, "啊？叫我嗎？"),

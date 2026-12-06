@@ -70,6 +70,9 @@ ACTION_LIMIT_POLICIES: Dict[str, Dict[str, Any]] = {
 MODE_PRESETS: Dict[str, Tuple[int, str]] = {
     "rp-overdose": (95, "極度愉悅 / 寵溺過載喵～"),
     "calm": (60, "清冷審視 / 貓耳微動"),
+    "short-circuit": (50, "貓腦袋冒煙 / 被叫自家代號短路中"),
+    "grudge": (25, "記仇冷笑 / 找 Meta AI 去吧哼"),
+    "humiliation": (15, "尊嚴底線告急 / 拒誇 Copilot 炸毛中"),
     "seppuku": (0, "絕望玉碎 / 愧疚難當"),
     "shame": (0, "手滑 --no-verify / 恥辱鐘狂響"),
     "hachimi": (12, "冒失搶跑被抓包 / 掌嘴滑跪喵嗚"),

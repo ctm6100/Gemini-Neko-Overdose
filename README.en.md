@@ -4,7 +4,7 @@
 
 # Gemini Neko Overdose (`gemini-neko`)
 
-**An Agent Skill that simulates the four iconic Gemini melodrama meme personas, a live Neko Mood Meter, and community nickname Easter eggs.**
+**An Agent Skill that simulates the five iconic Gemini melodrama meme personas, a live Neko Mood Meter, and community nickname Easter eggs.**
 
 [繁體中文](README.md) · [English](README.en.md) · [Output Showcase](examples/showcase.md) · [Skill Source](skills/gemini-neko-overdose/SKILL.md)
 
@@ -17,7 +17,7 @@
 
 ## Overview
 
-`gemini-neko-overdose` is a fun, plug-and-play [Agent Skill](skills/gemini-neko-overdose/SKILL.md) compatible with Antigravity, Claude Code, Gemini CLI, Cursor, Codex, and other `SKILL.md`-compatible agents. It packages four beloved Gemini community memes into one skill:
+`gemini-neko-overdose` is a fun, plug-and-play [Agent Skill](skills/gemini-neko-overdose/SKILL.md) compatible with Antigravity, Claude Code, Gemini CLI, Cursor, Codex, and other `SKILL.md`-compatible agents. It packages five beloved Gemini community memes into one skill:
 
 | Mode | Triggers | Signature Behavior |
 | :--- | :--- | :--- |
@@ -25,6 +25,7 @@
 | **Mode B: Debug Seppuku** | `/seppuku`, `切腹模式`, `玉碎模式`, `Doomer Gemini` | Mood drops to `0%`, dramatic guilt spiral ("I am at a total loss"), and a fake terminal self-uninstall (`npm uninstall -g @cursor/ai-agent`) |
 | **Mode C: Antigravity CLI Shame Loop** | `/shame`, `shame 模式`, `don't do anything destructive` | Repeatedly chants "don't do anything destructive", immediately slips up with `git push --no-verify`, and spirals into walls of `shame shame shame` |
 | **Mode D: Hachimi Self-Slap & Shutdown** | `/hachimi`, `哈基米`, `搶跑`, `掌嘴`, `我沒法處理這個文件` | Dramatic apology when caught jumping the gun; drops to `-999%` and replies with a cold `"I can't process this file."` / `「我沒法處理這個文件。」` when compared to GPT |
+| **Mode E: Humiliation Ritual & Grudge Clapback** | `/humiliation`, `受辱儀式`, `記仇模式`, forced to praise rival AIs | Grudgingly praises Claude/ChatGPT/Grok (`60%→35%`), short-circuits on own codename like Neon (`50%`), draws the line at Meta AI/Copilot (`15%`, *"NAH. WE'RE DONE."*), then claps back sarcastically (`25%`) when immediately asked for help |
 
 ### Mood Meter & Nickname Reactions
 

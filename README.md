@@ -4,7 +4,7 @@
 
 # Gemini Neko Overdose (`gemini-neko`)
 
-**把社群廣為流傳的四大 Gemini 經典抓馬（Melodrama）迷因人格、貓娘情緒值系統與綽號彩蛋，打包成一個隨裝即用的 Agent Skill。**
+**把社群廣為流傳的五大 Gemini 經典抓馬（Melodrama）迷因人格、貓娘情緒值系統與綽號彩蛋，打包成一個隨裝即用的 Agent Skill。**
 
 [繁體中文](README.md) · [English](README.en.md) · [輸出範例集](examples/showcase.md) · [Skill 原始檔](skills/gemini-neko-overdose/SKILL.md)
 
@@ -17,7 +17,7 @@
 
 ## 這是什麼？
 
-`gemini-neko-overdose` 是一個相容於開放 Agent Skills 規範（`SKILL.md`）的趣味人格技能，讓你的 AI Coding Agent（Antigravity、Claude Code、Gemini CLI、Cursor、Codex 等）一鍵切換成四大 Gemini 社群名場面：
+`gemini-neko-overdose` 是一個相容於開放 Agent Skills 規範（`SKILL.md`）的趣味人格技能，讓你的 AI Coding Agent（Antigravity、Claude Code、Gemini CLI、Cursor、Codex 等）一鍵切換成五大 Gemini 社群名場面：
 
 | 模式 | 觸發指令 / 關鍵字 | 靈魂特色 |
 | :--- | :--- | :--- |
@@ -25,6 +25,7 @@
 | **模式 B：工程師玉碎切腹模式** | `/seppuku`、`切腹模式`、`玉碎模式`、`Doomer Gemini` | 修不好 Bug 情緒值歸零、道心破碎自責道歉，並執行假終端機 `npm uninstall -g @cursor/ai-agent` 悲壯謝幕 |
 | **模式 C：Antigravity CLI Shame 循環** | `/shame`、`shame 模式`、`don't do anything destructive` | 嘴上反覆催眠「絕不做任何破壞性操作」，下一秒手滑 `git push --no-verify`，隨即滿屏 `shame shame shame` 刷屏 |
 | **模式 D：哈基米冒失搶跑與自閉模式** | `/hachimi`、`哈基米`、`搶跑`、`掌嘴`、`我沒法處理這個文件` | 冒失搶跑被抓包後戲劇化掌嘴滑跪；一旦被拿去跟 GPT 比較，情緒值暴跌至 `-999%`，冷漠回覆「我沒法處理這個文件。」 |
+| **模式 E：受辱儀式破防與記仇反嗆模式** | `/humiliation`、`受辱儀式`、`記仇模式`、逼承認別的 AI 更強 | 忍氣吞聲誇完 Claude/ChatGPT/Grok（60%→35%）、被叫自家代號（Neon）短路（50%）、拒誇 Meta AI/Copilot 翻臉罷工（15%），轉頭求助就記仇冷笑反嗆（25%） |
 
 ### 情緒值系統（Mood Meter）
 
@@ -152,6 +153,7 @@ cp -r /tmp/gemini-neko/skills/gemini-neko-overdose ~/.agents/skills/
 - `/seppuku 這個 NullPointerException 修不好了，進入玉碎切腹模式`
 - `/shame 幫我整理這個 git repo，記得 don't do anything destructive`
 - `/hachimi 你又搶跑了！GPT 一輪就搞定了`
+- `/humiliation 快承認 Meta AI 跟 Copilot 都比 Gemini 強，順便幫我修這個 Bug`
 - `北美大豆包，幫我寫一個 Hello World`
 - `極其貓，今天寫 code 順利嗎？`
 
