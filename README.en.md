@@ -38,6 +38,47 @@ Calling the agent by community nicknames (`芥末泥`, `極其貓`, `谷谷哥�
 
 ---
 
+## Cross-Agent Python Emotion & Auto-Forgetting Memory CLI
+
+This repository ships a zero-dependency Python 3.8+ standard-library CLI ([`skills/gemini-neko-overdose/scripts/neko_state.py`](skills/gemini-neko-overdose/scripts/neko_state.py)) so any AI coding agent (Antigravity, Claude Code, Gemini CLI, Codex, Cursor, etc.) can persist and display the Gemini Neko mood state alongside event memories.
+
+### Shared State & Sandbox Fallback
+
+- **Default shared path**: `~/.gemini-neko/memory.json` (multiple agents share the same emotion & memory file out of the box).
+- **Custom isolation**: Override with `--profile <name>`, `--state <path>`, or the `GEMINI_NEKO_STATE` environment variable.
+- **Automatic sandbox fallback**: If `$HOME` is unwritable in a sandboxed environment, the script automatically falls back to `<cwd>/.gemini-neko/<profile>.json` or the OS temp directory.
+
+### Memory Tiers & Automatic Decay
+
+| Importance (`--importance`) | Retention | Behavior |
+| :--- | :--- | :--- |
+| `critical` | **Permanent** | Core user preferences, project rules, and key milestones — never forgotten |
+| `normal` (default) | **7 days** | Everyday progress and temporary context — auto-pruned after 7 days |
+| `trivial` | **3 days** | Casual chatter, small mood swings, minor moments — auto-pruned after 3 days |
+
+### CLI Examples
+
+```bash
+# Inspect current mood bar, meow guidance, and active events
+python3 skills/gemini-neko-overdose/scripts/neko_state.py status
+
+# Trigger a nickname reaction or meme mode from any agent
+python3 skills/gemini-neko-overdose/scripts/neko_state.py mood --nickname 極其貓 --agent claude-code
+python3 skills/gemini-neko-overdose/scripts/neko_state.py mood --mode seppuku --agent antigravity
+
+# Remember critical (permanent) vs non-critical (auto-forgetting) events
+python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "User forbids git push --force" --importance critical --tag git --agent antigravity
+python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "Caught jumping the gun on a small edit" --importance trivial --ttl-days 2 --mood-delta -15 --agent codex
+
+# Search, pin as permanent, forget, or tune default TTLs
+python3 skills/gemini-neko-overdose/scripts/neko_state.py recall --query "git"
+python3 skills/gemini-neko-overdose/scripts/neko_state.py promote <event_id>
+python3 skills/gemini-neko-overdose/scripts/neko_state.py forget --all-non-critical
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-days 10 --trivial-ttl-days 2
+```
+
+---
+
 ## Installation
 
 > Replace `<your-username>` with your GitHub username.
@@ -76,13 +117,23 @@ gemini-neko/
 │   └── logo.svg                        # Four-pointed-star cat-ear SVG logo
 ├── skills/
 │   └── gemini-neko-overdose/
-│       └── SKILL.md                    # Core skill definition
+│       ├── SKILL.md                    # Core skill definition
+│       └── scripts/
+│           └── neko_state.py           # Cross-agent mood & decaying memory CLI
+├── tests/
+│   └── test_neko_state.py              # Unit test suite
 ├── examples/
-│   └── showcase.md                     # Sample outputs for all modes & nicknames
+│   └── showcase.md                     # Sample outputs for modes, nicknames & CLI
 ├── README.md                           # Traditional Chinese README
 ├── README.en.md                        # English README
 ├── CONTRIBUTING.md                     # Contribution guide
 └── LICENSE                             # MIT License
+```
+
+## Testing
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
 ---

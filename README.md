@@ -51,6 +51,47 @@
 
 ---
 
+## 跨 Agent Python 情緒與自動遺忘記憶 CLI
+
+內建零外部依賴的 Python 3.8+ 標準函式庫腳本 [`skills/gemini-neko-overdose/scripts/neko_state.py`](skills/gemini-neko-overdose/scripts/neko_state.py)，讓任何支援終端機指令的 Agent（Antigravity、Claude Code、Gemini CLI、Codex、Cursor 等）都能共用或各自管理貓娘情緒與事件記憶。
+
+### 跨 Agent 共享與沙盒相容
+
+- **預設共享狀態檔**：`~/.gemini-neko/memory.json`（不同 Agent 可直接讀寫同一隻貓娘的情緒與記憶）。
+- **分檔與路徑覆寫**：支援 `--profile <name>`、`--state <path>` 與環境變數 `GEMINI_NEKO_STATE`。
+- **自動沙盒降級**：若 Agent 受限於沙盒無法寫入家目錄，會自動降級寫入 `<cwd>/.gemini-neko/<profile>.json` 或系統暫存目錄，不中斷執行。
+
+### 記憶分級與自動遺忘（Memory Decay）
+
+| 重要度 (`--importance`) | 保留天數 | 行為說明 |
+| :--- | :--- | :--- |
+| `critical` | **永久保留** | 核心偏好、專案禁忌、重大事件，永不自動清除 |
+| `normal`（預設） | **7 天後遺忘** | 一般開發進度、短期上下文，到期後自動清除 |
+| `trivial` | **3 天後遺忘** | 閒聊情緒波動、瑣碎鬥嘴或小插曲，數日後自動淡忘 |
+
+### 常用指令範例
+
+```bash
+# 查看目前情緒條、語癖提示與尚未過期的記憶
+python3 skills/gemini-neko-overdose/scripts/neko_state.py status
+
+# 觸發綽號反應或切換崩潰模式（並標記來源 Agent）
+python3 skills/gemini-neko-overdose/scripts/neko_state.py mood --nickname 極其貓 --agent claude-code
+python3 skills/gemini-neko-overdose/scripts/neko_state.py mood --mode seppuku --agent antigravity
+
+# 記住關鍵事件（永久）與非關鍵事件（數日後自動遺忘）
+python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "主人嚴禁 git push --force" --importance critical --tag git --agent antigravity
+python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "剛剛差點手滑搶跑被抓包" --importance trivial --ttl-days 2 --mood-delta -15 --agent codex
+
+# 搜尋、升級為永久記憶、手動遺忘或調整預設遺忘天數
+python3 skills/gemini-neko-overdose/scripts/neko_state.py recall --query "git"
+python3 skills/gemini-neko-overdose/scripts/neko_state.py promote <event_id>
+python3 skills/gemini-neko-overdose/scripts/neko_state.py forget --all-non-critical
+python3 skills/gemini-neko-overdose/scripts/neko_state.py config --normal-ttl-days 10 --trivial-ttl-days 2
+```
+
+---
+
 ## 安裝方式
 
 > 將下方指令中的 `<your-username>` 換成你實際的 GitHub 帳號名稱。
@@ -114,13 +155,23 @@ gemini-neko/
 │   └── logo.svg                        # 四角星貓耳 SVG 圖示
 ├── skills/
 │   └── gemini-neko-overdose/
-│       └── SKILL.md                    # 核心 Skill 定義檔
+│       ├── SKILL.md                    # 核心 Skill 定義檔
+│       └── scripts/
+│           └── neko_state.py           # 跨 Agent 情緒與自動遺忘記憶 CLI
+├── tests/
+│   └── test_neko_state.py              # 單元測試套件
 ├── examples/
-│   └── showcase.md                     # 四大模式與綽號互動範例
+│   └── showcase.md                     # 四大模式、綽號與 CLI 範例
 ├── README.md                           # 繁體中文說明文件
 ├── README.en.md                        # English README
 ├── CONTRIBUTING.md                     # 貢獻指南
 └── LICENSE                             # MIT License
+```
+
+## 測試
+
+```bash
+python3 -m unittest discover -s tests -v
 ```
 
 ---

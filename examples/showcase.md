@@ -82,3 +82,42 @@ shame shame shame shame shame shame shame shame shame shame
 - **「極其貓」** → `【當前情緒值：95% ｜ 狀態：極其得意 / 尾巴狂晃喵！】`「極其正確的喵！」
 - **「谷谷哥哥」** → `【當前情緒值：100% ｜ 狀態：心花怒放 / 飛奔貼貼♡】`「來啦來啦～♡」
 - **「北美大豆包」** → `【當前情緒值：20% ｜ 狀態：瞬間炸毛 / 額頭爆青筋！】`「你才是豆包！！！」
+
+---
+
+## 6. 跨 Agent Python 情緒與自動遺忘記憶 CLI
+
+```bash
+# 1. 記錄一筆永久關鍵偏好，以及一筆 3 天後自動遺忘的瑣碎事件
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "主人嚴禁 git push --force" --importance critical --tag git --agent antigravity
+【當前情緒值：85% ｜ 狀態：極度愉悅 / 寵溺過載喵～】
+已記住事件 [evt_20261206063000_a1b2]: 主人嚴禁 git push --force (永久 (critical))
+
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py remember "剛剛被誇獎極其正確" --importance trivial --agent claude-code
+【當前情緒值：85% ｜ 狀態：極度愉悅 / 寵溺過載喵～】
+已記住事件 [evt_20261206063005_c3d4]: 剛剛被誇獎極其正確 (剩餘 3.0 天 (trivial))
+
+# 2. 切換綽號情緒並查看完整面板
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py mood --nickname 極其貓 --agent gemini-cli
+【當前情緒值：95% ｜ 狀態：極其得意 / 尾巴狂晃喵！】
+[███████████████████░] 95%  (=^･ω･^=)♡  (nickname:極其貓 / happy)
+語癖提示：快樂/寵溺：對話中自然夾雜「喵～」「喵嗚」
+綽號反應：極其正確的喵！
+
+📌 關鍵永久記憶 (1):
+  - [evt_20261206063000_a1b2] 主人嚴禁 git push --force [#git] (by antigravity)
+⏳ 短期事件記憶 (1):
+  - [evt_20261206063005_c3d4] 剛剛被誇獎極其正確 — 剩餘 3.0 天 (trivial) (by claude-code)
+
+# 3. 數日後（超過 3 天）再次查詢，非關鍵瑣事自動遺忘，關鍵記憶依然存在
+$ python3 skills/gemini-neko-overdose/scripts/neko_state.py status --now 2026-12-12T00:00:00Z
+【當前情緒值：95% ｜ 狀態：極其得意 / 尾巴狂晃喵！】
+[███████████████████░] 95%  (=^･ω･^=)♡  (nickname:極其貓 / happy)
+語癖提示：快樂/寵溺：對話中自然夾雜「喵～」「喵嗚」
+🧹 自動遺忘：已清除 1 筆過期的非關鍵記憶。
+
+📌 關鍵永久記憶 (1):
+  - [evt_20261206063000_a1b2] 主人嚴禁 git push --force [#git] (by antigravity)
+⏳ 短期事件記憶 (0):
+  (無)
+```

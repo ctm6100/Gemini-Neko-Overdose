@@ -14,3 +14,10 @@
 *.zip
 *.log
 tmp/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local sandbox fallback state
+.gemini-neko/
